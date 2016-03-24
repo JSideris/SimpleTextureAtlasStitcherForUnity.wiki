@@ -13,43 +13,51 @@ _Note that the file names are in the format Water01.png, etc. The program does n
 ```c#
 public class TextureRegion
 {
-	public string name;
 	public int x;
 	public int y;
 	public int width;
 	public int height;
+	public float u1 { get { return (float)x / TextureAtlas.totalWidth; } }
+	public float u2 { get { return (float)(x + width) / TextureAtlas.totalWidth; } }
+	public float v1 { get { return (float)y / TextureAtlas.totalHeight; } }
+	public float v2 { get { return (float)(y + height) / TextureAtlas.totalHeight; } }
+
 }
 
 public static class TextureAtlas
 {
-	public static TextureRegion Earth01 = new TextureRegion{name = "Earth01", x = 0, y = 0, width = 128, height = 128};
-	public static TextureRegion Earth02 = new TextureRegion{name = "Earth02", x = 128, y = 0, width = 128, height = 128};
-	public static TextureRegion Earth03 = new TextureRegion{name = "Earth03", x = 256, y = 0, width = 128, height = 128};
-	public static TextureRegion Earth04 = new TextureRegion{name = "Earth04", x = 384, y = 0, width = 128, height = 128};
-	public static TextureRegion Grass01 = new TextureRegion{name = "Grass01", x = 512, y = 0, width = 128, height = 128};
-	public static TextureRegion Grass02 = new TextureRegion{name = "Grass02", x = 640, y = 0, width = 128, height = 128};
-	public static TextureRegion Grass03 = new TextureRegion{name = "Grass03", x = 768, y = 0, width = 128, height = 128};
-	public static TextureRegion Grass04 = new TextureRegion{name = "Grass04", x = 896, y = 0, width = 128, height = 128};
-	public static TextureRegion Ice01 = new TextureRegion{name = "Ice01", x = 1024, y = 0, width = 128, height = 128};
-	public static TextureRegion Ice02 = new TextureRegion{name = "Ice02", x = 1152, y = 0, width = 128, height = 128};
-	public static TextureRegion Ice03 = new TextureRegion{name = "Ice03", x = 1280, y = 0, width = 128, height = 128};
-	public static TextureRegion Ice04 = new TextureRegion{name = "Ice04", x = 1408, y = 0, width = 128, height = 128};
-	public static TextureRegion Lava01 = new TextureRegion{name = "Lava01", x = 1536, y = 0, width = 128, height = 128};
-	public static TextureRegion Lava02 = new TextureRegion{name = "Lava02", x = 1664, y = 0, width = 128, height = 128};
-	public static TextureRegion Lava03 = new TextureRegion{name = "Lava03", x = 1792, y = 0, width = 128, height = 128};
-	public static TextureRegion Lava04 = new TextureRegion{name = "Lava04", x = 1920, y = 0, width = 128, height = 128};
-	public static TextureRegion Rock01 = new TextureRegion{name = "Rock01", x = 2048, y = 0, width = 128, height = 128};
-	public static TextureRegion Rock02 = new TextureRegion{name = "Rock02", x = 2176, y = 0, width = 128, height = 128};
-	public static TextureRegion Rock03 = new TextureRegion{name = "Rock03", x = 2304, y = 0, width = 128, height = 128};
-	public static TextureRegion Rock04 = new TextureRegion{name = "Rock04", x = 2432, y = 0, width = 128, height = 128};
-	public static TextureRegion Sand01 = new TextureRegion{name = "Sand01", x = 2560, y = 0, width = 128, height = 128};
-	public static TextureRegion Sand02 = new TextureRegion{name = "Sand02", x = 2688, y = 0, width = 128, height = 128};
-	public static TextureRegion Sand03 = new TextureRegion{name = "Sand03", x = 2816, y = 0, width = 128, height = 128};
-	public static TextureRegion Sand04 = new TextureRegion{name = "Sand04", x = 2944, y = 0, width = 128, height = 128};
-	public static TextureRegion Water01 = new TextureRegion{name = "Water01", x = 3072, y = 0, width = 128, height = 128};
-	public static TextureRegion Water02 = new TextureRegion{name = "Water02", x = 3200, y = 0, width = 128, height = 128};
-	public static TextureRegion Water03 = new TextureRegion{name = "Water03", x = 3328, y = 0, width = 128, height = 128};
-	public static TextureRegion Water04 = new TextureRegion{name = "Water04", x = 3456, y = 0, width = 128, height = 128};
+
+	public static TextureRegion Earth01 = new TextureRegion { x = 0, y = 0, width = 128, height = 128 };
+	public static TextureRegion Earth02 = new TextureRegion { x = 128, y = 0, width = 128, height = 128 };
+	public static TextureRegion Earth03 = new TextureRegion { x = 256, y = 0, width = 128, height = 128 };
+	public static TextureRegion Earth04 = new TextureRegion { x = 384, y = 0, width = 128, height = 128 };
+	public static TextureRegion Grass01 = new TextureRegion { x = 512, y = 0, width = 128, height = 128 };
+	public static TextureRegion Grass02 = new TextureRegion { x = 640, y = 0, width = 128, height = 128 };
+	public static TextureRegion Grass03 = new TextureRegion { x = 768, y = 0, width = 128, height = 128 };
+	public static TextureRegion Grass04 = new TextureRegion { x = 896, y = 0, width = 128, height = 128 };
+	public static TextureRegion Ice01 = new TextureRegion { x = 1024, y = 0, width = 128, height = 128 };
+	public static TextureRegion Ice02 = new TextureRegion { x = 1152, y = 0, width = 128, height = 128 };
+	public static TextureRegion Ice03 = new TextureRegion { x = 1280, y = 0, width = 128, height = 128 };
+	public static TextureRegion Ice04 = new TextureRegion { x = 1408, y = 0, width = 128, height = 128 };
+	public static TextureRegion Lava01 = new TextureRegion { x = 1536, y = 0, width = 128, height = 128 };
+	public static TextureRegion Lava02 = new TextureRegion { x = 1664, y = 0, width = 128, height = 128 };
+	public static TextureRegion Lava03 = new TextureRegion { x = 1792, y = 0, width = 128, height = 128 };
+	public static TextureRegion Lava04 = new TextureRegion { x = 1920, y = 0, width = 128, height = 128 };
+	public static TextureRegion Rock01 = new TextureRegion { x = 2048, y = 0, width = 128, height = 128 };
+	public static TextureRegion Rock02 = new TextureRegion { x = 2176, y = 0, width = 128, height = 128 };
+	public static TextureRegion Rock03 = new TextureRegion { x = 2304, y = 0, width = 128, height = 128 };
+	public static TextureRegion Rock04 = new TextureRegion { x = 2432, y = 0, width = 128, height = 128 };
+	public static TextureRegion Sand01 = new TextureRegion { x = 2560, y = 0, width = 128, height = 128 };
+	public static TextureRegion Sand02 = new TextureRegion { x = 2688, y = 0, width = 128, height = 128 };
+	public static TextureRegion Sand03 = new TextureRegion { x = 2816, y = 0, width = 128, height = 128 };
+	public static TextureRegion Sand04 = new TextureRegion { x = 2944, y = 0, width = 128, height = 128 };
+	public static TextureRegion Water01 = new TextureRegion { x = 3072, y = 0, width = 128, height = 128 };
+	public static TextureRegion Water02 = new TextureRegion { x = 3200, y = 0, width = 128, height = 128 };
+	public static TextureRegion Water03 = new TextureRegion { x = 3328, y = 0, width = 128, height = 128 };
+	public static TextureRegion Water04 = new TextureRegion { x = 3456, y = 0, width = 128, height = 128 };
+
+	public static int totalWidth = 3584;
+	public static int totalHeight = 128;
 }
 ```
 
