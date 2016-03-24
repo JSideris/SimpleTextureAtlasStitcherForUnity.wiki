@@ -62,7 +62,7 @@ You'll need to apply the appropriate UV coordinates to your mesh.
 This is a tricky subject. I'm not an expert in unity and as far as I know there is no built-in way to allow the textures to be tiled. There may be some options in the asset store. Still, there are a couple options that have worked for me.
 
 * Stretch the textures.
-* Tile the textures along the V direction (but no the U direction).
+* Tile the textures along the V direction (but not the U direction).
 
 ## Contribute
 
