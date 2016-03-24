@@ -1,19 +1,12 @@
+## Description
+
 This is a command line tool for stitching together textures to be used in texture swapping. The focus is on unity but other frameworks can benefit as well. The tool exports the stitched-together textures as out.png, and also exports a out.cs with code that defines each region of the file. Make sure the file names (minus their extensions) can qualify as valid C# variable names.
 
 The texture files will all be stitched together in a row. I created this expecting that all textures would be the same size, however the program will accept texture files of different sizes but it doesn't currently attempt to pack them efficiently.
 
-Please contribute.
+## Sample Output 
 
-Things to fix:
-* Variable Name Checker / Fixer.
-
-Things to add:
-* Pack textures efficiently into a large square-oid for efficient storage and better UX.
-* Option to add command line arguments to allow for custom behavior.
-* Support sprite animations by grouping textures in a similar folder.
-* Support for other frameworks other than unity.
-
-Sample output (out.cs) for a folder containing many texture files:
+C# output will be saved to out.cs. The following sample output corresponds to a folder containing many texture files:
 
 _Note that the file names are in the format Water01.png, etc. The program does not currently add numeric suffixes._
 
@@ -59,3 +52,26 @@ public static class TextureAtlas
 	public static TextureRegion Water04 = new TextureRegion{name = "Water04", x = 3456, y = 0, width = 128, height = 128};
 }
 ```
+
+## Applying the Right Texture
+
+You'll need to apply the appropriate UV coordinates to your mesh.
+
+## Tiling the Textures
+
+This is a tricky subject. I'm not an expert in unity and as far as I know there is no built-in way to allow the textures to be tiled. There may be some options in the asset store. Still, there are a couple options that have worked for me.
+
+* Stretch the textures.
+* Tile the textures along the V direction (but no the U direction).
+
+## Contribute
+
+Things to fix:
+* Variable Name Checker / Fixer.
+
+Things to add:
+* Option to add command line arguments to allow for custom behavior.
+* Support sprite animations by grouping textures in a similar folder.
+* Support for other frameworks other than unity.
+* Create helper functions or shaders to tile the atlased texture onto a mesh.
+* Pack textures efficiently into a large square-oid for efficient storage and better UX.
