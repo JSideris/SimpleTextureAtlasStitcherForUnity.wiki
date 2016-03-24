@@ -73,6 +73,7 @@ Things to fix:
 Things to add:
 * Option to add command line arguments to allow for custom behavior.
 * Support sprite animations by grouping textures in a similar folder.
-* Support for other frameworks other than unity.
 * Create helper functions or shaders to tile the atlased texture onto a mesh.
 * Pack textures efficiently into a large square-oid for efficient storage and better UX.
+* Support for normal maps, height maps, masks, and more.
+* Support for other frameworks other than unity.
