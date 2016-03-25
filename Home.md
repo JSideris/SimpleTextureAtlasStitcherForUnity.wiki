@@ -136,7 +136,9 @@ private void Generate()
 	mesh.triangles = triangles;
 	mesh.RecalculateNormals();
 
-	updateTexture(TextureAtlas.Rock01); // This can be changed to any texture in the atlas now.
+	// This can be changed to any texture in the atlas, and even called efficiently during an update function.
+	//More efficient than redrawing a new material.
+	updateTexture(TextureAtlas.Rock01); 
 }
 
 
