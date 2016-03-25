@@ -173,6 +173,8 @@ public void updateTexture(TextureRegion region)
 }
 ```
 
+![](http://s12.postimg.org/qtweyqk9p/view.png)
+
 ## Tiling the Textures
 
 This is a tricky subject. I'm not an expert in Unity and as far as I know there is no built-in way to allow the textures to be tiled. There may be some options in the asset store. Still, there are a couple options that have worked for me.
