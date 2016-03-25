@@ -63,7 +63,112 @@ public static class TextureAtlas
 
 ## Applying the Right Texture
 
-You'll need to apply the appropriate UV coordinates to your mesh.
+You'll need to apply the appropriate UV coordinates to your mesh. Here's an example from a project I worked on that drew the texture onto a hexagonal column. The height of the column is large, so the pattern repeats along the V direction.
+
+```c#
+Mesh mesh;
+float sin60 = Mathf.Sin(Mathf.PI / 3);
+float sin30 = Mathf.Sin(Mathf.PI / 6);
+float radius = 0.5f;
+
+//Create the Hexagonal Column:
+private void Generate()
+{
+	GetComponent<MeshFilter>().mesh = mesh = new Mesh();
+	mesh.name = "Hexagon";
+	vertices = new Vector3[18];
+
+	//Need two sets of identical verticies on the top hexagon. One for the surface UVs and one for the side UVs.
+	vertices[0] = vertices[6] = new Vector3(-radius, 0, 0);
+	vertices[1] = vertices[7] = new Vector3(-radius * sin30, 0, radius * sin60);
+	vertices[2] = vertices[8] = new Vector3(radius * sin30, 0, radius * sin60);
+	vertices[3] = vertices[9] = new Vector3(radius, 0, 0);
+	vertices[4] = vertices[10] = new Vector3(radius * sin30, 0, -radius * sin60);
+	vertices[5] = vertices[11] = new Vector3(-radius * sin30, 0, -radius * sin60);
+
+	vertices[12] = new Vector3(-radius, -depth, 0);
+	vertices[13] = new Vector3(-radius * sin30, -depth, radius * sin60);
+	vertices[14] = new Vector3(radius * sin30, -depth, radius * sin60);
+	vertices[15] = new Vector3(radius, -depth, 0);
+	vertices[16] = new Vector3(radius * sin30, -depth, -radius * sin60);
+	vertices[17] = new Vector3(-radius * sin30, -depth, -radius * sin60);
+
+
+	Vector4[] tangents = new Vector4[vertices.Length];
+	Vector4 tangent = new Vector4(1f, 0f, 0f, -1f);
+	for (var i = 0; i < tangents.Length; i++)
+		tangents[i] = tangent;
+
+	mesh.vertices = vertices;
+	mesh.tangents = tangents;
+
+	int[] triangles = new int[16 * 3];
+
+	//First the 4 surface triangles.
+	triangles[0] = 0;
+	triangles[1] = 1;
+	triangles[2] = 5;
+
+	triangles[3] = 2;
+	triangles[4] = 3;
+	triangles[5] = 4;
+
+	triangles[6] = 1;
+	triangles[7] = 2;
+	triangles[8] = 4;
+
+	triangles[9] = 1;
+	triangles[10] = 4;
+	triangles[11] = 5;
+
+	//Walls of the column (6 * 2 triangles).
+	for (var i = 0; i < 6; i++)
+	{
+		triangles[12 + i * 6 + 0] = 6 + (i + 1) % 6;
+		triangles[12 + i * 6 + 1] = 6 + i + 0;
+		triangles[12 + i * 6 + 2] = 6 + i + 6;
+
+		triangles[12 + i * 6 + 3] = 6 + (i + 1) % 6;
+		triangles[12 + i * 6 + 4] = 6 + i + 6;
+		triangles[12 + i * 6 + 5] = 6 + ((i + 1) % 6) + 6;
+	}
+
+	mesh.triangles = triangles;
+	mesh.RecalculateNormals();
+
+	updateTexture(TextureAtlas.Rock01);
+}
+
+
+//Texture Swapping:
+public void updateTexture(TextureRegion region)
+{	
+	Vector2[] uvs = new Vector2[18];
+
+	uvs[0] = new Vector2(region.u1, 0f);
+	uvs[1] = new Vector2(region.u1 + (region.u2 - region.u1) * radius * (-sin30 + 1), radius * sin60);
+	uvs[2] = new Vector2(region.u1 + (region.u2 - region.u1) * radius * (sin30 + 1), radius * sin60);
+	uvs[3] = new Vector2(region.u2, 0f);
+	uvs[4] = new Vector2(region.u1 + (region.u2 - region.u1) * radius * (sin30 + 1), -radius * sin60);
+	uvs[5] = new Vector2(region.u1 + (region.u2 - region.u1) * radius * (-sin30 + 1), -radius * sin60);
+
+	uvs[6] = new Vector2(region.u1, 0);
+	uvs[7] = new Vector2(region.u2, 0);
+	uvs[8] = new Vector2(region.u1, 0);
+	uvs[9] = new Vector2(region.u2, 0);
+	uvs[10] = new Vector2(region.u1, 0);
+	uvs[11] = new Vector2(region.u2, 0);
+
+	uvs[12] = new Vector2(region.u1, depth);
+	uvs[13] = new Vector2(region.u2, depth);
+	uvs[14] = new Vector2(region.u1, depth);
+	uvs[15] = new Vector2(region.u2, depth);
+	uvs[16] = new Vector2(region.u1, depth);
+	uvs[17] = new Vector2(region.u2, depth);
+
+	mesh.uv = uvs;
+}
+```
 
 ## Tiling the Textures
 
