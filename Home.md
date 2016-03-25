@@ -70,6 +70,7 @@ Mesh mesh;
 float sin60 = Mathf.Sin(Mathf.PI / 3);
 float sin30 = Mathf.Sin(Mathf.PI / 6);
 float radius = 0.5f;
+float depth = 10f;
 
 //Create the Hexagonal Column:
 private void Generate()
